@@ -88,6 +88,29 @@ public class AssignmentTwo {
 
         // Part 5: Run attraction cycles
         System.out.println("\n--- Part 5: Attraction Operation ---");
+        
+        // Reset: add visitors back to queue
+        rollerCoaster.addVisitorToLine(v1);
+        rollerCoaster.addVisitorToLine(v2);
+        rollerCoaster.addVisitorToLine(v3);
+
+        // Normal run
+        rollerCoaster.runCycle();
+        rollerCoaster.displayWaitingLine();
+        rollerCoaster.displayHistory();
+
+        // Empty queue rejection
+        rollerCoaster.runCycle();
+
+        // Inspection closed rejection
+        inspector.performInspection(rollerCoaster, "Routine check");
+        rollerCoaster.runCycle();
+        rollerCoaster.finishInspection();
+
+        // Show runs even with empty queue
+        magicShow.assignOperator(inspector);
+        magicShow.runCycle();
+        System.out.println("Show cycles: " + magicShow.getCycleCount());
 
         // Part 6: Park-wide management
         System.out.println("\n--- Part 6: Park Management ---");

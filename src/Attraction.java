@@ -123,6 +123,37 @@ public abstract class Attraction {
         }
     }
 
+    // ===== Part 5: Run one attraction cycle =====
+    public boolean runCycle() {
+        System.out.println("\nAttempting to run cycle at " + getName());
+
+        if (!canRun()) {
+            // Print specific failure reason
+            if (getOperator() == null) {
+                System.out.println("Failed: no operator assigned.");
+            } else if (this instanceof Ride && ((Ride) this).isClosed()) {
+                System.out.println("Failed: attraction is closed for inspection.");
+            } else if (waitingLine.isEmpty() && this instanceof Ride) {
+                System.out.println("Failed: waiting line is empty.");
+            }
+            return false;
+        }
+
+        // Serve visitors up to capacity
+        int servedCount = 0;
+        System.out.println("Cycle started.");
+        while (servedCount < capacityPerCycle && !waitingLine.isEmpty()) {
+            Visitor visitor = waitingLine.poll();
+            visitHistory.add(visitor);
+            servedCount++;
+            System.out.println("Served: " + visitor.getName());
+        }
+
+        incrementCycle();
+        System.out.println("Cycle completed. Served " + servedCount + " visitors. Total cycles: " + getCycleCount());
+        return true;
+    }
+
     // Getter methods
     public int getAttractionId() {
         return attractionId;
@@ -161,3 +192,4 @@ public abstract class Attraction {
         return "[" + getClass().getSimpleName() + "] ID: " + attractionId + " | Name: " + name + " | Capacity per cycle: " + capacityPerCycle;
     }
 }
+
