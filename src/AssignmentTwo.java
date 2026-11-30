@@ -67,6 +67,24 @@ public class AssignmentTwo {
 
         // Part 4: Visit history record and sorting
         System.out.println("\n--- Part 4: Visit History ---");
+        
+        rollerCoaster.recordVisitor(v1);
+        rollerCoaster.recordVisitor(v2);
+        rollerCoaster.recordVisitor(v3);
+        rollerCoaster.recordVisitor(v1); // repeat visit
+
+        System.out.println("Total visit count: " + rollerCoaster.getTotalVisits());
+        System.out.println("Has Alice visited before? " + rollerCoaster.hasVisited(v1));
+
+        System.out.println("\nOriginal order:");
+        rollerCoaster.displayHistory();
+
+        System.out.println("\nSorted by age:");
+        rollerCoaster.displayHistoryByAge();
+
+        System.out.println("\nSorted by name then ID:");
+        rollerCoaster.displayHistoryByNameAndId();
+
 
         // Part 5: Run attraction cycles
         System.out.println("\n--- Part 5: Attraction Operation ---");

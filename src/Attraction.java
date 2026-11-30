@@ -2,6 +2,8 @@ import java.util.Queue;
 import java.util.LinkedList;
 import java.util.List;
 import java.util.ArrayList;
+import java.util.Collections;
+import java.util.Comparator;
 
 /**
  * Abstract base class for all park attractions.
@@ -63,6 +65,60 @@ public abstract class Attraction {
     public void displayWaitingLine() {
         System.out.println("--- Waiting line for " + getName() + " (" + waitingLine.size() + " visitors) ---");
         for (Visitor v : waitingLine) {
+            System.out.println(v);
+        }
+    }
+
+    // ===== Part 4: Visit History Methods =====
+    // Add a visitor to the visit history record
+    public void recordVisitor(Visitor visitor) {
+        visitHistory.add(visitor);
+        System.out.println(visitor.getName() + " added to visit history of " + getName());
+    }
+
+    // Check if a visitor has visited before
+    public boolean hasVisited(Visitor visitor) {
+        return visitHistory.contains(visitor);
+    }
+
+    // Get total number of visits (counts repeat visits)
+    public int getTotalVisits() {
+        return visitHistory.size();
+    }
+
+    // Print history in original order
+    public void displayHistory() {
+        System.out.println("--- Visit history of " + getName() + " (" + visitHistory.size() + " entries) ---");
+        for (Visitor v : visitHistory) {
+            System.out.println(v);
+        }
+    }
+
+    // Sort 1: by visitor age (uses Visitor's built-in Comparable)
+    public void displayHistoryByAge() {
+        System.out.println("--- History sorted by age ---");
+        List<Visitor> sorted = new ArrayList<>(visitHistory);
+        Collections.sort(sorted);
+        for (Visitor v : sorted) {
+            System.out.println(v);
+        }
+    }
+
+    // Sort 2: by visitor name, then by visitor ID (custom Comparator)
+    public void displayHistoryByNameAndId() {
+        System.out.println("--- History sorted by name, then ID ---");
+        List<Visitor> sorted = new ArrayList<>(visitHistory);
+        Collections.sort(sorted, new Comparator<Visitor>() {
+            @Override
+            public int compare(Visitor v1, Visitor v2) {
+                int nameCompare = v1.getName().compareTo(v2.getName());
+                if (nameCompare != 0) {
+                    return nameCompare;
+                }
+                return Integer.compare(v1.getVisitorId(), v2.getVisitorId());
+            }
+        });
+        for (Visitor v : sorted) {
             System.out.println(v);
         }
     }
