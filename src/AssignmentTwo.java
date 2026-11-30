@@ -4,6 +4,9 @@
  * 
  * @author Yuchen Yang
  */
+import java.util.Arrays;
+import java.util.concurrent.atomic.AtomicInteger;
+
 public class AssignmentTwo {
     public static void main(String[] args) {
         System.out.println("=== Theme Park Management System Demo ===");
@@ -150,6 +153,53 @@ public class AssignmentTwo {
 
         // Part 8: Concurrent operation of attractions
         System.out.println("\n--- Part 8: Concurrent Running ---");
+        
+        // Thread-safe global counter for total visitors served
+        AtomicInteger totalParkVisits = new AtomicInteger(0);
+
+        // Task 1: run the ride in a separate thread
+        Runnable rideTask = new Runnable() {
+            @Override
+            public void run() {
+                System.out.println(Thread.currentThread().getName() + " started.");
+                for (int i = 0; i < 2; i++) {
+                    rollerCoaster.runCycle();
+                }
+                totalParkVisits.addAndGet(rollerCoaster.getTotalVisits());
+                System.out.println(Thread.currentThread().getName() + " finished.");
+            }
+        };
+
+        // Task 2: run the show in a separate thread
+        Runnable showTask = new Runnable() {
+            @Override
+            public void run() {
+                System.out.println(Thread.currentThread().getName() + " started.");
+                for (int i = 0; i < 2; i++) {
+                    magicShow.runCycle();
+                }
+                totalParkVisits.addAndGet(magicShow.getTotalVisits());
+                System.out.println(Thread.currentThread().getName() + " finished.");
+            }
+        };
+
+        // Start both threads at the same time
+        Thread rideThread = new Thread(rideTask, "Ride-Thread");
+        Thread showThread = new Thread(showTask, "Show-Thread");
+        rideThread.start();
+        showThread.start();
+
+        // Wait for both threads to finish before printing result
+        try {
+            rideThread.join();
+            showThread.join();
+        } catch (InterruptedException e) {
+            System.out.println("Thread interrupted: " + e.getMessage());
+        }
+
+        System.out.println("\nAll attractions finished running.");
+        System.out.println("Total park-wide visit count: " + totalParkVisits.get());
+
     }
 }
 
