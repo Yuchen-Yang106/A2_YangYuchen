@@ -26,21 +26,48 @@ public abstract class Attraction {
         this.cycleCount = 0;
     }
 
-    // Assign or remove the staff operator
+    // Assign a staff member to operate this attraction
     public void assignOperator(Staff staff) {
         this.operator = staff;
         System.out.println(staff.getName() + " assigned to operate " + name);
     }
 
+    // Remove the current operator
     public void removeOperator() {
         System.out.println("Operator removed from " + name);
         this.operator = null;
     }
 
-    // Abstract rule: subclasses define when they can run
+    // Abstract rule: subclasses define when the attraction can run
     public abstract boolean canRun();
 
-    // Getters
+    // ===== Part 3: Waiting Line Methods =====
+    // Add a visitor to the end of the waiting line
+    public void addVisitorToLine(Visitor visitor) {
+        waitingLine.offer(visitor);
+        System.out.println(visitor.getName() + " joined the waiting line of " + getName());
+    }
+
+    // Take the first visitor from the front of the line
+    public Visitor serveNextVisitor() {
+        Visitor next = waitingLine.poll();
+        if (next != null) {
+            System.out.println("Serving next visitor: " + next.getName());
+        } else {
+            System.out.println("Waiting line is empty, no visitor to serve.");
+        }
+        return next;
+    }
+
+    // Print all visitors currently in line, in order
+    public void displayWaitingLine() {
+        System.out.println("--- Waiting line for " + getName() + " (" + waitingLine.size() + " visitors) ---");
+        for (Visitor v : waitingLine) {
+            System.out.println(v);
+        }
+    }
+
+    // Getter methods
     public int getAttractionId() {
         return attractionId;
     }
@@ -75,6 +102,6 @@ public abstract class Attraction {
 
     @Override
     public String toString() {
-        return "[" + getClass().getSimpleName() + "] ID: " + attractionId + " | Name: " + name + " | Capacity: " + capacityPerCycle;
+        return "[" + getClass().getSimpleName() + "] ID: " + attractionId + " | Name: " + name + " | Capacity per cycle: " + capacityPerCycle;
     }
 }

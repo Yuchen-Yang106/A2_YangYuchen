@@ -30,6 +30,12 @@ public class Staff {
         return position;
     }
 
+    // Perform inspection on any inspectable facility
+    public void performInspection(Inspectable facility, String resultNote) {
+        System.out.println("Staff " + name + " starts inspection.");
+        facility.startInspection(resultNote);
+    }
+
     @Override
     public String toString() {
         return "[Staff] ID: " + staffId + " | Name: " + name + " | Age: " + age + " | Position: " + position;

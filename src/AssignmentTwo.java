@@ -9,8 +9,7 @@ public class AssignmentTwo {
         System.out.println("=== Theme Park Management System Demo ===");
 
         // Part 1: Model park staff and visitors
-        System.out.println("\n--- Part 1: Park People ---");
-        // Part 1: Model park staff and visitors
+        
         System.out.println("\n--- Part 1: Park People ---");
         Staff operator1 = new Staff(101, "Tom Wilson", 35, "Ride Operator");
         Visitor v1 = new Visitor(201, "Alice Brown", 24, "0400111222");
@@ -29,11 +28,42 @@ public class AssignmentTwo {
             System.out.println(v);
         }
 
+        
         // Part 2: Model attractions and inspectable facilities
         System.out.println("\n--- Part 2: Attractions & Inspection ---");
+        Ride rollerCoaster = new Ride(301, "Dragon Coaster", 20);
+        Show magicShow = new Show(401, "Magic Night", 100);
+        Toilet mainToilet = new Toilet("Main Entrance");
+
+        Staff inspector = new Staff(102, "Jack Lee", 42, "Safety Inspector");
+
+        // Assign operator to ride
+        rollerCoaster.assignOperator(inspector);
+        System.out.println(rollerCoaster);
+        System.out.println(magicShow);
+
+        // Demo inspection
+        inspector.performInspection(rollerCoaster, "All safety devices normal");
+        System.out.println("Is ride closed? " + rollerCoaster.isClosed());
+        rollerCoaster.finishInspection();
+
+        // Inspect toilet (different type, same method)
+        inspector.performInspection(mainToilet, "Clean and fully stocked");
+        mainToilet.finishInspection();
 
         // Part 3: Waiting queue management
         System.out.println("\n--- Part 3: Waiting Line ---");
+                
+        // Add visitors to ride queue
+        rollerCoaster.addVisitorToLine(v1);
+        rollerCoaster.addVisitorToLine(v2);
+        rollerCoaster.addVisitorToLine(v3);
+        rollerCoaster.displayWaitingLine();
+
+        // Serve one visitor
+        rollerCoaster.serveNextVisitor();
+        rollerCoaster.displayWaitingLine();
+
 
         // Part 4: Visit history record and sorting
         System.out.println("\n--- Part 4: Visit History ---");
