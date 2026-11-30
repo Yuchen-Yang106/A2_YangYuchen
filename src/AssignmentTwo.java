@@ -10,6 +10,24 @@ public class AssignmentTwo {
 
         // Part 1: Model park staff and visitors
         System.out.println("\n--- Part 1: Park People ---");
+        // Part 1: Model park staff and visitors
+        System.out.println("\n--- Part 1: Park People ---");
+        Staff operator1 = new Staff(101, "Tom Wilson", 35, "Ride Operator");
+        Visitor v1 = new Visitor(201, "Alice Brown", 24, "0400111222");
+        Visitor v2 = new Visitor(202, "Bob Davis", 17, "0400333444");
+        Visitor v3 = new Visitor(203, "Charlie Miller", 28, "0400555666");
+
+        System.out.println(operator1);
+        System.out.println(v1);
+        System.out.println(v2);
+
+        // Show age-based sorting
+        System.out.println("\nVisitors sorted by age:");
+        Visitor[] visitors = {v3, v1, v2};
+        java.util.Arrays.sort(visitors);
+        for (Visitor v : visitors) {
+            System.out.println(v);
+        }
 
         // Part 2: Model attractions and inspectable facilities
         System.out.println("\n--- Part 2: Attractions & Inspection ---");
@@ -33,3 +51,11 @@ public class AssignmentTwo {
         System.out.println("\n--- Part 8: Concurrent Running ---");
     }
 }
+
+
+
+
+
+
+
+
