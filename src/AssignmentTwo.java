@@ -112,8 +112,22 @@ public class AssignmentTwo {
         magicShow.runCycle();
         System.out.println("Show cycles: " + magicShow.getCycleCount());
 
+        
         // Part 6: Park-wide management
         System.out.println("\n--- Part 6: Park Management ---");
+        ParkManager park = new ParkManager();
+        park.registerAttraction(rollerCoaster);
+        park.registerAttraction(magicShow);
+
+        // Fast lookup by ID
+        park.findAttractionById(301);
+        park.findAttractionById(999); // test not found case
+
+        // Per-attraction stats
+        park.printAttractionReport();
+
+        // Park-wide unique visitor count
+        park.getTotalUniqueVisitors();
 
         // Part 7: Data backup and restore
         System.out.println("\n--- Part 7: Backup & Restore ---");
