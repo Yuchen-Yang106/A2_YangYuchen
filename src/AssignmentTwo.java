@@ -131,6 +131,22 @@ public class AssignmentTwo {
 
         // Part 7: Data backup and restore
         System.out.println("\n--- Part 7: Backup & Restore ---");
+        
+        String backupFile = "park_backup.txt";
+
+        // Save current park state
+        park.saveParkData(backupFile);
+
+        // Load into a new park manager to verify
+        ParkManager restoredPark = new ParkManager();
+        restoredPark.loadParkData(backupFile);
+        restoredPark.printAttractionReport();
+        restoredPark.getTotalUniqueVisitors();
+
+        // Test error handling: load a non-existent file
+        System.out.println("\nTesting missing file:");
+        ParkManager emptyPark = new ParkManager();
+        emptyPark.loadParkData("nonexistent_file.txt");
 
         // Part 8: Concurrent operation of attractions
         System.out.println("\n--- Part 8: Concurrent Running ---");
